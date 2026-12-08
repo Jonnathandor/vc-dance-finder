@@ -1,0 +1,119 @@
+.vc-movement {
+  --vc-floor: #382033;
+  --vc-ivory: #fff5ed;
+  --vc-peach: #ffa983;
+  color: var(--vc-ivory);
+  background: var(--vc-floor);
+  border: 1px solid #67495d;
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: inherit;
+}
+
+.vc-movement__floor {
+  background: radial-gradient(ellipse at 50% 30%, #543449 0%, var(--vc-floor) 80%);
+}
+
+.vc-movement__drawing {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 21vw, 226px);
+}
+
+.vc-movement [data-foot] {
+  fill: #6e5065;
+  stroke: #ae879a;
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vc-movement [data-foot^="b"].vc-is-weighted {
+  fill: var(--vc-ivory);
+}
+
+.vc-movement [data-foot].vc-is-weighted {
+  stroke: var(--vc-ivory);
+  transform: translateY(-2px) scale(1.035);
+}
+
+.vc-movement [data-foot^="a"].vc-is-weighted {
+  fill: var(--vc-peach);
+}
+
+.vc-movement__panel {
+  border-top: 1px solid #67495d;
+  padding: 16px clamp(14px, 4vw, 24px) 18px;
+}
+
+.vc-movement__counts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  font: 600 .75rem/1.3 ui-monospace, Menlo, monospace;
+}
+
+.vc-movement__counts span {
+  padding-top: 5px;
+  color: #d2b8c6;
+  border-top: 2px solid #795c70;
+}
+
+.vc-movement__counts .vc-is-current {
+  color: var(--vc-peach);
+  border-color: var(--vc-peach);
+}
+
+.vc-movement .vc-movement__cue {
+  min-height: 2.8em;
+  margin: 10px 0;
+  color: var(--vc-ivory);
+  font: 400 .9rem/1.4 system-ui, sans-serif;
+}
+
+.vc-movement__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vc-movement__actions button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #9a788c;
+  border-radius: 3px;
+  padding: 8px 12px;
+  min-height: 40px;
+  color: var(--vc-ivory);
+  background: transparent;
+  font: 600 .81rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.vc-movement__actions .vc-movement__toggle {
+  color: var(--vc-floor);
+  background: var(--vc-ivory);
+  border-color: var(--vc-ivory);
+}
+
+.vc-movement__icon {
+  width: .9em;
+  text-align: center;
+}
+
+.vc-movement__actions button:hover {
+  border-color: var(--vc-peach);
+}
+
+.vc-movement__actions button:focus-visible {
+  outline: 3px solid var(--vc-peach);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vc-movement [data-foot] {
+    transition: fill 220ms ease-out, transform 260ms ease-out;
+  }
+}
